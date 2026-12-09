@@ -276,13 +276,46 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
 .ikon-sosmed a:hover{background:none;color:var(--cyan);transform:translateY(-3px)}
 .ikon-sosmed svg{width:30px;height:30px;stroke-width:2}
 @media (prefers-reduced-motion:reduce){.melayang a,.pil-sosmed a{transition:none}.c-slide,.artikel .sampul-t img{transition:none}}
+
+/* revisi tampilan ponsel v3.8 */
+@media (max-width:900px){
+  .nav img{height:88px;margin:-16px 0}
+}
+@media (max-width:640px){
+  .kaki{flex-direction:column;align-items:center;text-align:center;gap:18px}
+  .kaki img{height:84px}
+  .kontak-daftar{justify-content:center}
+  .ikuti{align-items:center}
+  .ikon-sosmed{justify-content:center;gap:30px}
+  .hak{align-self:center;flex:0 0 auto}
+  .artikel{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .artikel a{border-radius:16px}
+  .artikel .isi{padding:12px 12px 14px;gap:6px}
+  .artikel .kat{font-size:10px;letter-spacing:.06em;line-height:1.4}
+  .artikel .kat small{display:block;margin:2px 0 0}
+  .artikel h3{font-size:15px;line-height:1.3}
+  .artikel p{font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .artikel .baca{font-size:12.5px}
+  .produk{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .produk article{grid-column:span 1;border-radius:18px}
+  .produk .k-lebar{grid-column:span 2}
+  .sampul{padding:16px 10px 10px}
+  .k-lebar .sampul{padding:18px 14px 10px}
+  .produk .isi{padding:4px 12px 14px}
+  .produk h3{font-size:15px;margin-bottom:6px}
+  .produk p{font-size:12.5px;line-height:1.5;margin-bottom:12px}
+  .produk .tombol{padding:11px 8px;font-size:13px;min-height:44px}
+  .lencana{font-size:9.5px;padding:4px 8px}
+  .produk .k-lebar h3{font-size:18px}
+  .produk .k-lebar p{font-size:14px}
+}
 </style>
 </head>
 <body>
 
 <header><div class="wrap nav">
   <a href="#beranda" aria-label="AT-Solutions, kembali ke beranda"><img src="aset/logo-horizontal-putih.png" alt="AT-Solutions"></a>
-  <ul id="menu"><li><a href="#info">Info &amp; Tips</a></li><li><a href="#cara">Cara Belajar</a></li><li><a href="#tanya">QA</a></li><li class="sisi"><a href="#produk" class="ebk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2h10.2l2.2-8.2H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>E-Book</a></li></ul>
+  <ul id="menu"><li><a href="#info">Info &amp; Tips</a></li><li><a href="#cara">Cara Belajar</a></li><li><a href="#tanya">Q &amp; A</a></li><li class="sisi"><a href="#produk" class="ebk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h3l2.4 11.2h10.2l2.2-8.2H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg>E-Book</a></li></ul>
   <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -403,7 +436,7 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
 
 <section class="blok" id="tanya">
   <div class="wrap">
-    <div class="judul-blok"><div><span class="kicker gelap"><i></i>QA</span><h2>Yang sering ditanyakan.</h2></div></div>
+    <div class="judul-blok"><div><span class="kicker gelap"><i></i>Q &amp; A</span><h2>Yang sering ditanyakan.</h2></div></div>
     <div class="faq" id="daftar-faq"></div>
   </div>
 </section>
