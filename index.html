@@ -28,7 +28,7 @@ a{color:inherit}
 header{position:fixed;inset:max(12px,env(safe-area-inset-top,0px)) 0 auto;z-index:10}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 32px;border-radius:999px;
   background:linear-gradient(100deg,rgba(11,18,48,.7),rgba(22,70,200,.46));border:1px solid rgba(155,243,255,.28);box-shadow:0 10px 34px rgba(11,18,48,.28),inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 rgba(34,211,238,.35);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);color:var(--teks)}
-.nav img{height:48px;width:auto;margin:0;display:block}
+.nav img{--v:48px;height:calc(var(--v)*1.789);width:auto;max-width:none;margin:calc(var(--v)*-.383) calc(var(--v)*-.47) calc(var(--v)*-.406) calc(var(--v)*-.482);display:block}
 .nav ul{display:flex;gap:40px;list-style:none;margin:0;padding:0;font:500 15px "Montserrat",sans-serif;letter-spacing:.06em;text-transform:uppercase;align-items:center}
 .nav ul li.sisi{padding-left:40px;margin-left:4px;border-left:1px solid var(--garis)}
 .nav ul .ebk{display:inline-flex;align-items:center;gap:10px;color:#fff}
@@ -195,7 +195,7 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
 @media (max-width:640px){.kaki{flex-direction:column;align-items:flex-start}.hak{align-self:stretch}}
 .subtag{margin:-4px 0 18px;font:600 clamp(15px,1.6vw,20px) "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
 .kapital{text-transform:uppercase;letter-spacing:-.01em}
-.kaki img{height:58px;width:auto;display:block}
+.kaki img{--v:56px;height:calc(var(--v)*1.789);width:auto;max-width:none;margin:calc(var(--v)*-.383) calc(var(--v)*-.47) calc(var(--v)*-.406) calc(var(--v)*-.482);display:block}
 .kontak-daftar{display:flex;flex-wrap:wrap;gap:12px}
 .kontak-daftar a,.kontak-daftar span{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--garis);background:var(--kaca);color:#fff;text-decoration:none;font-weight:600;font-size:14px;min-height:44px}
 .kontak-daftar svg{flex:none}
@@ -279,11 +279,11 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
 
 /* revisi tampilan ponsel v3.8 */
 @media (max-width:900px){
-  .nav img{height:56px;margin:0}
+  .nav img{--v:min(60px,calc((100vw - 140px)/3.84))}
 }
 @media (max-width:640px){
   .kaki{flex-direction:column;align-items:center;text-align:center;gap:18px}
-  .kaki img{height:58px}
+  .kaki img{--v:60px}
   .kontak-daftar{justify-content:center}
   .ikuti{align-items:center}
   .ikon-sosmed{justify-content:center;gap:30px}
