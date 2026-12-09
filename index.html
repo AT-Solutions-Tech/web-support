@@ -26,9 +26,9 @@ body{margin:0;background:var(--bg-terang);color:var(--tinta);font:17px/1.65 "Int
 a{color:inherit}
 .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
 header{position:fixed;inset:max(12px,env(safe-area-inset-top,0px)) 0 auto;z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 34px 10px 24px;border-radius:999px;
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 32px;border-radius:999px;
   background:linear-gradient(100deg,rgba(11,18,48,.7),rgba(22,70,200,.46));border:1px solid rgba(155,243,255,.28);box-shadow:0 10px 34px rgba(11,18,48,.28),inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 rgba(34,211,238,.35);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);color:var(--teks)}
-.nav img{height:64px;width:auto;margin:-10px 0;display:block}
+.nav img{height:48px;width:auto;margin:0;display:block}
 .nav ul{display:flex;gap:40px;list-style:none;margin:0;padding:0;font:500 15px "Montserrat",sans-serif;letter-spacing:.06em;text-transform:uppercase;align-items:center}
 .nav ul li.sisi{padding-left:40px;margin-left:4px;border-left:1px solid var(--garis)}
 .nav ul .ebk{display:inline-flex;align-items:center;gap:10px;color:#fff}
@@ -195,7 +195,7 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
 @media (max-width:640px){.kaki{flex-direction:column;align-items:flex-start}.hak{align-self:stretch}}
 .subtag{margin:-4px 0 18px;font:600 clamp(15px,1.6vw,20px) "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
 .kapital{text-transform:uppercase;letter-spacing:-.01em}
-.kaki img{height:84px;width:auto;display:block}
+.kaki img{height:58px;width:auto;display:block}
 .kontak-daftar{display:flex;flex-wrap:wrap;gap:12px}
 .kontak-daftar a,.kontak-daftar span{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--garis);background:var(--kaca);color:#fff;text-decoration:none;font-weight:600;font-size:14px;min-height:44px}
 .kontak-daftar svg{flex:none}
@@ -209,7 +209,7 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
   .nav ul a{display:flex;min-height:50px;align-items:center;padding:0 16px;border-radius:12px}
   .nav ul a:hover{background:rgba(255,255,255,.08)}
   .burger{display:flex}
-  .nav{position:relative;padding:10px 16px 10px 20px;border-radius:26px}
+  .nav{position:relative;padding:10px 16px;border-radius:26px}
   .hero{padding:118px 0 70px}
   .hero .wrap{grid-template-columns:1fr}
   .panggung{max-width:300px;order:-1}
@@ -279,11 +279,11 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
 
 /* revisi tampilan ponsel v3.8 */
 @media (max-width:900px){
-  .nav img{height:88px;margin:-16px 0}
+  .nav img{height:56px;margin:0}
 }
 @media (max-width:640px){
   .kaki{flex-direction:column;align-items:center;text-align:center;gap:18px}
-  .kaki img{height:84px}
+  .kaki img{height:58px}
   .kontak-daftar{justify-content:center}
   .ikuti{align-items:center}
   .ikon-sosmed{justify-content:center;gap:30px}
@@ -550,8 +550,18 @@ mn.addEventListener("click", e => { if (e.target.closest("a")) { mn.classList.re
 })();
 (() => { const sv = document.querySelector(".solu"), gb = document.getElementById("gelembung"), pg = document.querySelector(".panggung"); if (!sv || !gb) return;
   const KATA = ["Halo! Aku <b>Solu</b>, asisten digital AT-Solutions. Senang ketemu kamu!","Ada masalah HP, WiFi, atau laptop? Intip <b>Info & Tips</b> ya.","Mau belajar lebih dalam? Ada <b>E-Book</b> panduan langkah demi langkah.","Tenang, semuanya bisa dipelajari pelan-pelan.","Butuh bantuan langsung? Klik tombol <b>WhatsApp</b> di samping.","Simple Tech, Smart Life!","Hehe, geli! Tapi aku suka dipanggil. Ada yang bisa dibantu?"];
-  let i = 0, t1, t2;
-  const sapa = () => { gb.innerHTML = KATA[i++ % KATA.length]; gb.classList.add("tampil"); pg.classList.remove("senang"); void pg.offsetWidth; pg.classList.add("senang"); pg.classList.add("bicara");
+  let i = 0, t1, t2, ac = null;
+  const NADA = [[660,880,1175],[784,988,1318],[523,659,988],[880,1175,1480]];
+  const bunyi = n => { try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
+    const t0 = ac.currentTime + 0.02;
+    NADA[n % NADA.length].forEach((f, k) => { const m = t0 + k * 0.09, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, m); o.frequency.exponentialRampToValueAtTime(f * 1.07, m + 0.1);
+      g.gain.setValueAtTime(0.0001, m); g.gain.exponentialRampToValueAtTime(0.1, m + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, m + 0.2);
+      o.connect(g); g.connect(ac.destination); o.start(m); o.stop(m + 0.22); });
+  } catch (e) {} };
+  const sapa = () => { bunyi(i); gb.innerHTML = KATA[i++ % KATA.length]; gb.classList.add("tampil"); pg.classList.remove("senang"); void pg.offsetWidth; pg.classList.add("senang"); pg.classList.add("bicara");
     clearTimeout(t1); clearTimeout(t2); t1 = setTimeout(() => { gb.classList.remove("tampil"); pg.classList.remove("bicara"); }, 5200); t2 = setTimeout(() => pg.classList.remove("senang"), 800); };
   sv.addEventListener("click", sapa);
   sv.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sapa(); } });
