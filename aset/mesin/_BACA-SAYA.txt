@@ -1,0 +1,7 @@
+FOLDER FOTO MESIN
+
+aset/mesin/x6170.webp   = foto mesin besar di halaman utama (tanpa watermark).
+aset/katalog/           = foto kartu katalog (sudah di-crop 4:3 dan diberi watermark www.pttgp.co.id).
+
+Nama berkas katalog = nama seri, huruf kecil, format .webp:
+  wp4 wp6 wd10 wd12 wp12 wp13 x6170 8170 6m33 12m33
