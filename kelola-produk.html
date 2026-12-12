@@ -1,0 +1,72 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Kelola Produk E-Book</title>
+<style>
+:root{--navy:#0B1230;--royal:#1646C8;--cyan:#22D3EE;--bg:#F3F7FF;--garis:#D7E1F7;--teks:#14204A}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--teks);font:15px/1.55 Poppins,Arial,sans-serif;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.w{max-width:860px;margin:0 auto}h1{font-size:24px;margin:0 0 6px}h2{font-size:16px;margin:0 0 10px}
+.ket{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin:14px 0}
+.ket ol{margin:6px 0 0;padding-left:20px}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:16px;padding:16px 18px;margin:14px 0}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 3px}
+input,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--garis);border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:70px;resize:vertical}
+.baris{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.baris{grid-template-columns:1fr}}
+.cek{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:13px}.cek input{width:auto}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;background:var(--royal);color:#fff;min-height:44px}
+button.sek{background:#fff;color:var(--royal);border:1px solid var(--garis)}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#hasil{min-height:260px;font:12.5px/1.5 Consolas,monospace}
+.ok{color:#0a7a3a;font-weight:600;margin-left:8px}
+</style></head><body><div class="w">
+<h1>Kelola Produk E-Book</h1>
+<p>Halaman untuk mengubah daftar e-book di website: judul, deskripsi, harga, dan tautan checkout Lynk.id.</p>
+<div class="ket"><b>Cara memakai (3 langkah)</b><ol>
+<li>Ubah isian di bawah (misalnya tautan checkout atau harga promo).</li>
+<li>Klik <b>Buat isi produk.js</b>, lalu <b>Salin</b>.</li>
+<li>Di GitHub, buka berkas <b>produk.js</b> → ikon pensil → hapus isi lama → tempel → <b>Commit changes</b>. Website berubah dalam 1-2 menit.</li></ol>
+<p style="margin:8px 0 0;font-size:13px">Catatan: halaman ini hanya menyiapkan teks. Perubahan baru tayang setelah Anda menyimpannya di GitHub. Hanya jalankan di komputer Anda atau buka alamat halaman ini sendiri.</p></div>
+<div id="daftar"></div>
+<div class="aksi"><button id="tambah" class="sek" type="button">+ Tambah produk</button><button id="buat" type="button">Buat isi produk.js</button><button id="salin" type="button" class="sek">Salin</button><span id="pesan" class="ok"></span></div>
+<label for="hasil">Hasil (tempel ke produk.js di GitHub)</label><textarea id="hasil" readonly spellcheck="false"></textarea>
+</div>
+<script src="produk.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const KOSONG={judul:"",isi:"",link:"",gambar:"aset/",alt:"",lencana:"",harga:["","",""]};
+let data=(window.PRODUK_DATA||[]).map(p=>JSON.parse(JSON.stringify(p)));
+const esc=v=>String(v??"").replace(/"/g,'&quot;');
+function gambar(){ $("#daftar").innerHTML=data.map((p,i)=>`<div class="kartu" data-i="${i}">
+<h2>Produk ${i+1}</h2>
+<label>Judul</label><input data-k="judul" value="${esc(p.judul)}">
+<label>Deskripsi singkat</label><textarea data-k="isi">${esc(p.isi)}</textarea>
+<label>Tautan checkout Lynk.id (kosongkan bila belum ada)</label><input data-k="link" value="${esc(p.link)}" placeholder="https://lynk.id/at.solution/...">
+<div class="baris"><div><label>Berkas sampul (folder aset)</label><input data-k="gambar" value="${esc(p.gambar)}"></div>
+<div><label>Label kecil (boleh kosong)</label><input data-k="lencana" value="${esc(p.lencana)}"></div>
+<div><label>Teks alt gambar</label><input data-k="alt" value="${esc(p.alt)}"></div></div>
+<div class="baris"><div><label>Harga normal (dicoret)</label><input data-h="0" value="${esc(p.harga?.[0])}" placeholder="Rp89.000"></div>
+<div><label>Harga promo / harga jual</label><input data-h="1" value="${esc(p.harga?.[1])}" placeholder="Rp59.000"></div>
+<div><label>Keterangan harga</label><input data-h="2" value="${esc(p.harga?.[2])}" placeholder="promo sampai 31 Desember 2026"></div></div>
+<label class="cek"><input type="checkbox" data-b="sorot" ${p.sorot?"checked":""}> Tampilkan sebagai kartu besar di atas</label>
+<div class="aksi"><button class="sek" type="button" data-x="hapus">Hapus produk ini</button></div></div>`).join("")}
+function baca(){ document.querySelectorAll(".kartu").forEach(k=>{const p=data[+k.dataset.i];
+ k.querySelectorAll("[data-k]").forEach(e=>p[e.dataset.k]=e.value.trim());
+ const h=[...k.querySelectorAll("[data-h]")].map(e=>e.value.trim()); p.harga=h.some(Boolean)?h:undefined;
+ p.sorot=k.querySelector("[data-b]").checked||undefined;});}
+const q=v=>JSON.stringify(v??"");
+function buat(){ baca();
+ const baris=data.map(p=>{const f=[];
+  f.push(`    judul: ${q(p.judul)}`,`    isi: ${q(p.isi)}`,`    link: ${q(p.link)}`,`    gambar: ${q(p.gambar)}`,`    alt: ${q(p.alt||p.judul)}`);
+  if(p.lencana)f.push(`    lencana: ${q(p.lencana)}`);
+  if(p.sorot)f.push(`    sorot: true`);
+  if(p.lebar)f.push(`    lebar: true`);
+  if(p.seri)f.push(`    seri: ${JSON.stringify(p.seri)}`);
+  if(p.harga)f.push(`    harga: ${JSON.stringify(p.harga)}`);
+  return "  {\n"+f.join(",\n")+"\n  }";}).join(",\n");
+ $("#hasil").value="/* Daftar produk e-book AT-Solutions. Ubah lewat kelola-produk.html atau langsung di sini. */\nwindow.PRODUK_DATA = [\n"+baris+"\n];\n";}
+$("#daftar").addEventListener("click",e=>{if(e.target.dataset.x==="hapus"){baca();data.splice(+e.target.closest(".kartu").dataset.i,1);gambar();}});
+$("#tambah").onclick=()=>{baca();data.push(JSON.parse(JSON.stringify(KOSONG)));gambar();};
+$("#buat").onclick=buat;
+$("#salin").onclick=async()=>{ if(!$("#hasil").value)buat(); try{await navigator.clipboard.writeText($("#hasil").value);$("#pesan").textContent="Tersalin";}catch(e){$("#hasil").select();$("#pesan").textContent="Pilih teks lalu salin (Ctrl+C)";}};
+gambar();
+</script></body></html>
