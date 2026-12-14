@@ -6,6 +6,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>AT-Solutions · Simple Tech, Smart Life</title>
 <meta name="description" content="Info & Tips teknologi dan AI yang mudah dipahami, plus e-book panduan dari AT-Solutions.">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B8J9ESFR41"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-B8J9ESFR41");
+</script>
 <style>
 /* VOICE: ramah, ringan, tanpa istilah ribet
    IDEA: papan sirkuit yang terang, tempat tips dan e-book bertemu
@@ -536,6 +544,7 @@ footer{background:var(--navy);color:var(--redup);padding:34px 0 calc(30px + env(
 <footer><div class="wrap kaki">
   <img src="aset/logo-horizontal-putih.png" alt="AT-Solutions">
   <div class="kontak-daftar" id="kontak-daftar"></div>
+  <p class="hak">Website ini memakai Google Analytics, termasuk cookie, untuk mengetahui jumlah pengunjung dan halaman yang dibaca. <a href="https://policies.google.com/technologies/partner-sites?hl=id" target="_blank" rel="noopener" style="color:inherit">Cara Google memakai data ini</a></p>
   <p class="hak">© 2026 AT-Solutions</p>
 </div></footer>
 
@@ -687,6 +696,7 @@ function rute(){
   if (h === "info" || art){
     document.body.classList.add("mode-info");
     art ? bacaArtikel(art) : halamanInfo();
+    if (art) gtag("event", "baca_artikel", {judul: art.judul}); // artikel dibuka lewat #hash, jadi tidak dijamin terhitung sebagai halaman
     window.scrollTo(0,0); pasangCarousel();
   } else { clearInterval(carTimer);
     const dariInfo = document.body.classList.contains("mode-info");
